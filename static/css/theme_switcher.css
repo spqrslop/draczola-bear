@@ -1,0 +1,45 @@
+/* Adapted from Tabi sass/parts/_theme-switch.scss; SPDX-License-Identifier: MIT */
+.theme-switcher-wrapper {
+    margin-inline-start: 0.5rem;
+    vertical-align: middle;
+}
+
+.theme-switcher-wrapper:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.theme-switcher,
+.theme-resetter {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link-color);
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.theme-switcher::before,
+.theme-resetter::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: currentColor;
+    mask: var(--theme-icon) center / contain no-repeat;
+}
+
+.theme-switcher {
+    --theme-icon: url("../icons/theme-moon.svg");
+}
+
+:root[data-theme="dark"] .theme-switcher {
+    --theme-icon: url("../icons/theme-sun.svg");
+}
+
+.theme-resetter {
+    --theme-icon: url("../icons/theme-reset.svg");
+    width: 1rem;
+    height: 1rem;
+}

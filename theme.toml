@@ -14,7 +14,7 @@ demo = "https://sid555.com/draczola-bear/"
 [extra]
 date_format = "%Y-%m-%d"
 webserver_sends_csp_headers = false
-# Choose color scheme: "dracula" (default), "alucard"
+# Fallback when the browser has no preference: "dracula" (default), "alucard"
 color_scheme = "dracula"
 language_switcher = true
 translations = [

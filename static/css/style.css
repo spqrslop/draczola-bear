@@ -121,6 +121,11 @@
     overflow-x: auto;
   }
 
+  .giallo > code {
+    background: transparent;
+    color: inherit;
+  }
+
   code {
     font-family: monospace;
     padding: 2px;

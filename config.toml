@@ -169,7 +169,7 @@ style = "class"
 # Selecting a theme is always required: you have a choice between single (1) or dual themes (2).
 # Only outputting CSS classes like before 0.22 is not possible anymore.
 # 2. If you want light/dark themes, use the 2 fields below instead. See the syntax highlighting page for the possible choices.
-light_theme = "dracula" # No alucard light theme available yet.
+light_theme = "github-light"
 dark_theme = "dracula"
 
 # A list of files for additional JSON TextMate grammars
@@ -284,7 +284,7 @@ site = "Site"
 # Defaults are taken from theme.toml
 date_format = "%Y-%m-%d"
 webserver_sends_csp_headers = false
-# Choose color scheme: "dracula" (default), "alucard"
+# Fallback when the browser has no preference: "dracula" (default), "alucard"
 color_scheme = "dracula"
 language_switcher = true
 translations = [
