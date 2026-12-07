@@ -1,5 +1,6 @@
 :root {
     /* Dracula */
+    color-scheme: dark;
     --background: #282A36;
     --background-dark: #21222C;
     --current-line: #6272A4;

@@ -1,0 +1,13 @@
+{# Adapted from Tabi templates/partials/header.html; SPDX-License-Identifier: MIT #}
+<link rel="stylesheet" href="{{ get_url(path='css/search.css') }}">
+{%- if search_index_format == "elasticlunr_javascript" %}
+<script defer src="{{ get_url(path='search_index.' ~ lang ~ '.js') }}"></script>
+{%- endif %}
+<script defer src="{{ get_url(path='js/searchElasticlunr.js') }}"></script>
+{%- if search_language != "en" %}
+<script defer src="{{ get_url(path='js/lunr/lunrStemmerSupport.js') }}"></script>
+{%- if search_language == "ja" %}
+<script defer src="{{ get_url(path='js/lunr/tinyseg.js') }}"></script>
+{%- endif %}
+<script defer src="{{ get_url(path='js/lunr/lunr.' ~ search_language ~ '.js') }}"></script>
+{%- endif %}

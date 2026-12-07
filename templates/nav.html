@@ -19,3 +19,12 @@
     {%- endif %}
   {%- endfor %}
 {%- endif -%}
+
+{%- if search_enabled %}
+  {# Adapted from Tabi templates/partials/nav.html; SPDX-License-Identifier: MIT #}
+  <button type="button" id="search-button" aria-label="{{ search_label }}" title="{{ search_label }}"
+    aria-haspopup="dialog" aria-controls="searchModal" hidden>
+    {%- include "search_icon.html" %}
+  </button>
+{%- endif %}
+{%- include "theme_switcher.html" %}

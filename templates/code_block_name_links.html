@@ -1,0 +1,10 @@
+{# Adapted from Tabi templates/partials/extra_features.html. SPDX-License-Identifier: MIT #}
+{%- set code_block_name_links %}{{< evaluate_setting_priority setting="code_block_name_links" default_global_value="false" />}}{% endset -%}
+{%- if code_block_name_links | trim == "true" -%}
+  <script defer src="{{ get_url(path='js/codeBlockNameLinks.js', trailing_slash=false) }}"
+    data-new-tab="{{ config.markdown.external_links_target_blank }}"
+    data-no-follow="{{ config.markdown.external_links_no_follow }}"
+    data-no-referrer="{{ config.markdown.external_links_no_referrer }}"
+    data-external="{{ config.markdown.external_links_external }}"
+    data-link-class="{{ config.markdown.external_links_class }}"></script>
+{%- endif -%}

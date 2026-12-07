@@ -1,0 +1,13 @@
+{# Adapted from Tabi templates/partials/theme_switcher.html; SPDX-License-Identifier: MIT #}
+{%- set toggle_label = "Toggle dark mode" %}
+{%- set reset_label = "Reset color mode" %}
+{%- if lang == "de" %}
+  {%- set toggle_label = "Dunkelmodus umschalten" %}
+  {%- set reset_label = "Farbmodus zurücksetzen" %}
+{%- endif %}
+<span class="theme-switcher-wrapper" hidden>
+  <button type="button" class="theme-switcher" title="{{ toggle_label }}"
+    aria-label="{{ toggle_label }}" aria-pressed="false"></button>
+  <button type="button" class="theme-resetter" title="{{ reset_label }}"
+    aria-label="{{ reset_label }}" hidden></button>
+</span>

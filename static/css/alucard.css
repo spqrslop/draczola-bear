@@ -1,7 +1,8 @@
-:root {
+:root[data-theme="light"] {
   /* Alucard */
+  color-scheme: light;
   --background: #FFFBEB;
-  --background-dark: #CECCC0
+  --background-dark: #CECCC0;
   --current-line: #6C664B;
   --selection: #CFCFDE;
   --foreground: #1F1F1F;

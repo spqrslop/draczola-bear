@@ -1,5 +1,25 @@
+{%- set default_theme = "dark" -%}
+{%- if config.extra.color_scheme == "alucard" -%}
+  {%- set default_theme = "light" -%}
+{%- endif -%}
+{%- set elasticlunr_formats = ["elasticlunr_javascript", "elasticlunr_json"] -%}
+{%- set search_index_format = config.search.index_format -%}
+{#- Zola writes every language's index using the site-wide format, even though
+    config.search reflects the current language's settings in templates. -#}
+{%- if lang != config.default_language -%}
+  {%- set default_language = config.languages[config.default_language] -%}
+  {%- set search_index_format = default_language.search.index_format -%}
+{%- endif -%}
+{%- set search_enabled = config.build_search_index and search_index_format in elasticlunr_formats -%}
+{%- if search_enabled -%}
+  {%- set search_language = lang | split(pat="-") | first | lower -%}
+  {%- set search_label = "Search" -%}
+  {%- if search_language == "de" -%}
+    {%- set search_label = "Suchen" -%}
+  {%- endif -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="{{ lang | default(value="en-US" ) }}">
+<html lang="{{ lang | default(value="en-US" ) }}" data-theme="{{ default_theme }}">
 <head>
   {%- if config.webserver_sends_csp_headers %}
   {%- include "security_tags.html" %}
@@ -18,20 +38,22 @@
   {%- endblock -%}
   {%- endif %}
 
-  {% if config.extra.color_scheme == "alucard" %}
-  <link rel="stylesheet" href="{{ get_url( path="css/alucard.css", trailing_slash=false) | safe }}" />
-  <link id="giallo-dark" rel="stylesheet" href="{{ get_url( path="/giallo-light.css", trailing_slash=false) | safe }}" />
-  {% else %}
-  <link rel="stylesheet" href="{{ get_url( path="css/dracula.css", trailing_slash=false) | safe }}" />
-  <link id="giallo-dark" rel="stylesheet" href="{{ get_url( path="/giallo-dark.css", trailing_slash=false) | safe }}" />
-  {% endif %}
-  <link rel="stylesheet" href="{{ get_url( path="css/style.css", trailing_slash=false) | safe }}" />
+  {%- include "theme_head.html" %}
+  <link rel="stylesheet" href="{{ get_url(path="css/style.css", trailing_slash=false) | safe }}" />
+  <link rel="stylesheet" href="{{ get_url(path="css/theme_switcher.css", trailing_slash=false) | safe }}" />
+  {%- if search_enabled %}
+  {%- include "search_head.html" %}
+  {%- endif %}
   {%- include "custom_head.html" %}
 </head>
 <body>
   {% include "header.html" %}
   {%- block main -%}{%- endblock -%}
   {%- include "footer.html" -%}
+  {%- if search_enabled %}
+  {%- include "search_modal.html" %}
+  {%- endif %}
+  {%- include "code_block_name_links.html" -%}
   {%- include "custom_body.html" -%}
 </body>
 </html>
