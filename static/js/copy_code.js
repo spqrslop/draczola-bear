@@ -3,7 +3,11 @@
 document.querySelectorAll('pre code').forEach($el =>
   $el.addEventListener('click', async ($el) => {
     const $node = $el.target;
-    const content = $node.textContent;
+    if ($node.closest('.source-path')) return;
+    const source = $node.querySelector(':scope > .source-path');
+    const content = source
+      ? Array.from($node.childNodes, node => node === source ? '' : node.textContent).join('')
+      : $node.textContent;
     try {
       await navigator.clipboard.writeText(content);
     } catch (error) {

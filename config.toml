@@ -284,6 +284,8 @@ site = "Site"
 # Defaults are taken from theme.toml
 date_format = "%Y-%m-%d"
 webserver_sends_csp_headers = false
+# Make URL-valued code block names clickable. Pages and sections can override this.
+code_block_name_links = false
 # Fallback when the browser has no preference: "dracula" (default), "alucard"
 color_scheme = "dracula"
 language_switcher = true

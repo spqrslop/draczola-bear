@@ -111,6 +111,28 @@
     color: var(--success-color);
   }
 
+  /* Adapted from Tabi sass/parts/_code.scss. SPDX-License-Identifier: MIT */
+  pre code .source-path,
+  pre[data-name]::before,
+  pre:not([data-name]) > code[data-name]::before {
+    display: block;
+    margin-inline-end: 4.5rem;
+    margin-block-end: 0.25rem;
+    overflow: hidden;
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  pre[data-name]::before {
+    content: attr(data-name);
+    padding: 0.5rem 1.25rem 0;
+  }
+
+  pre:not([data-name]) > code[data-name]::before {
+    content: attr(data-name);
+  }
+
   pre code {
     background-color: var(--code-background-color);
     color: var(--code-color);

@@ -36,3 +36,11 @@ Search integration changes were made on 2026-12-06.
 | --- | --- | --- | --- | --- |
 | Moon | [Font Awesome Free 5.15.4](https://github.com/FortAwesome/Font-Awesome/tree/7d3d774145ac38663f6d1effc6def0334b68ab7e), as used in Tabi | `svgs/solid/moon.svg` in Font Awesome and `sass/main.scss` in Tabi | `static/icons/theme-moon.svg` | [CC BY 4.0](../../static/licenses/font-awesome-moon.txt). Font Awesome's original SVG and attribution, with an SPDX identifier added. |
 | Sun and Undo | [Google Material Symbols](https://github.com/google/material-design-icons), as bundled at the pinned Tabi commit | `sass/main.scss` and `sass/parts/_theme-switch.scss` in Tabi | `static/icons/theme-sun.svg`, `static/icons/theme-reset.svg` | [Apache-2.0](../../static/licenses/material-symbols.txt). Saved Tabi's SVG paths as local files for the CSS masks. |
+
+## Remote text
+
+| Component | Tabi source path | Local destination | License | Integration changes |
+| --- | --- | --- | --- | --- |
+| Remote text component | `templates/components/remote_text.html` | `templates/components/remote_text.html` | [MIT](../../static/licenses/tabi.txt) | Added attribution. Zola retrieves remote text at build time and retains the original local file lookup and inclusive line range. |
+| Code block source links | `static/js/codeBlockNameLinks.js`, `templates/partials/extra_features.html`, `templates/components/settings.html` | `static/js/codeBlockNameLinks.js`, `templates/code_block_name_links.html`, `templates/components/evaluate_setting_priority.html` | [MIT](../../static/licenses/tabi.txt) | Preserve the page, section, and site setting precedence. Also carry through the existing Zola external link class and `external` relation. |
+| Code block source labels | `sass/parts/_code.scss` | `static/css/style.css` | [MIT](../../static/licenses/tabi.txt) | Use the existing palette and keep labels clear of Draczola Bear's copy marker. |
