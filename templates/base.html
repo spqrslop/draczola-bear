@@ -1,3 +1,12 @@
+{%- set elasticlunr_formats = ["elasticlunr_javascript", "elasticlunr_json"] -%}
+{%- set search_enabled = config.build_search_index and config.search.index_format in elasticlunr_formats -%}
+{%- if search_enabled -%}
+  {%- set search_language = lang | split(pat="-") | first | lower -%}
+  {%- set search_label = "Search" -%}
+  {%- if search_language == "de" -%}
+    {%- set search_label = "Suchen" -%}
+  {%- endif -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ lang | default(value="en-US" ) }}">
 <head>
@@ -26,12 +35,18 @@
   <link id="giallo-dark" rel="stylesheet" href="{{ get_url( path="/giallo-dark.css", trailing_slash=false) | safe }}" />
   {% endif %}
   <link rel="stylesheet" href="{{ get_url( path="css/style.css", trailing_slash=false) | safe }}" />
+  {%- if search_enabled %}
+  {%- include "search_head.html" %}
+  {%- endif %}
   {%- include "custom_head.html" %}
 </head>
 <body>
   {% include "header.html" %}
   {%- block main -%}{%- endblock -%}
   {%- include "footer.html" -%}
+  {%- if search_enabled %}
+  {%- include "search_modal.html" %}
+  {%- endif %}
   {%- include "custom_body.html" -%}
 </body>
 </html>

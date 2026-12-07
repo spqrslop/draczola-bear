@@ -1,0 +1,47 @@
+{# Adapted from Tabi templates/partials/search_modal.html; SPDX-License-Identifier: MIT #}
+{%- set clear_label = "Clear search" -%}
+{%- set unavailable_label = "Search is unavailable" -%}
+{%- set zero_results = "No results" -%}
+{%- set one_result = "$NUMBER result" -%}
+{%- set many_results = "$NUMBER results" -%}
+{%- if search_language == "de" -%}
+    {%- set clear_label = "Suche löschen" -%}
+    {%- set unavailable_label = "Die Suche ist nicht verfügbar" -%}
+    {%- set zero_results = "Keine Ergebnisse gefunden" -%}
+    {%- set one_result = "$NUMBER Ergebnis" -%}
+    {%- set many_results = "$NUMBER Ergebnisse" -%}
+{%- endif %}
+<dialog id="searchModal" aria-labelledby="modalTitle"
+    {%- if config.search.index_format == "elasticlunr_json" %}
+    data-index-url="{{ get_url(path='search_index.' ~ lang ~ '.json') }}"
+    {%- endif %}>
+    <h1 id="modalTitle" class="visually-hidden">{{ search_label }}</h1>
+    <div id="modal-content">
+        <div id="searchBar">
+            <div class="search-icon" aria-hidden="true">
+                {% include "search_icon.html" %}
+            </div>
+            <input id="searchInput" role="combobox" autocomplete="off" spellcheck="false" aria-label="{{ search_label }}" aria-expanded="false" aria-controls="results" placeholder="{{ search_label }}…"/>
+            <button type="button" id="clear-search" class="close-icon" aria-label="{{ clear_label }}" title="{{ clear_label }}">
+                {# Material Symbols via Tabi; SPDX-License-Identifier: Apache-2.0 #}
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 -960 960 960">
+                    <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
+                </svg>
+            </button>
+        </div>
+        <div id="results-container">
+            <div id="results-info" role="status">
+                {#- Add the strings here so JavaScript can grab them -#}
+                {#- These are used in all languages -#}
+                <span id="zero_results"> {{ zero_results }}</span>
+                <span id="one_results"> {{ one_result }}</span>
+                <span id="many_results"> {{ many_results }}</span>
+                {#- Strings for specific languages -#}
+                <span id="two_results"> {{ many_results }}</span>
+                <span id="few_results"> {{ many_results }}</span>
+                <span id="search_unavailable">{{ unavailable_label }}</span>
+            </div>
+            <div id="results" role="listbox"></div>
+        </div>
+    </div>
+</dialog>
