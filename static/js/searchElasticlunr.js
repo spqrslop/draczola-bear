@@ -2912,6 +2912,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return truncatedSnippet;
     }
 
+    const searchFieldBoosts = { title: 3, body: 2 };
+
     // Handle input in the search box.
     searchInput.addEventListener(
         'input',
@@ -2936,12 +2938,9 @@ document.addEventListener('DOMContentLoaded', function () {
             // Perform the search and store the results.
             const searchResults = searchIndex.search(searchTerm, {
                 bool: 'OR',
-                fields: {
-                    title: { boost: 3 },
-                    body: { boost: 2 },
-                    description: { boost: 1 },
-                    path: { boost: 1 },
-                },
+                fields: Object.fromEntries(searchIndex.getFields().map(field => [
+                    field, { boost: searchFieldBoosts[field] ?? 1 },
+                ])),
             });
 
             // Update the number of results.

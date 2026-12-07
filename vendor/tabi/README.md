@@ -7,8 +7,8 @@ are in `static/licenses/` so they accompany assets in Zola's output.
 
 | Component | Tabi source path | Local destination | License | Integration changes |
 | --- | --- | --- | --- | --- |
-| Search interface | `static/js/searchElasticlunr.js` | `static/js/searchElasticlunr.js` | [MIT](../../static/licenses/tabi.txt) | Use the native dialog and button APIs, scope keyboard handling to search, remove the global shortcut, read the exact JSON URL from Tera, recover from index load failures, and escape snippet markup. |
-| Search control and index loading | `templates/partials/nav.html`, `templates/partials/header.html` | `templates/nav.html`, `templates/search_head.html`, `templates/base.html` | [MIT](../../static/licenses/tabi.txt) | Use Draczola Bear’s header and Zola's language-specific search configuration. Load readable local scripts. |
+| Search interface | `static/js/searchElasticlunr.js` | `static/js/searchElasticlunr.js` | [MIT](../../static/licenses/tabi.txt) | Use the native dialog and button APIs, scope keyboard handling to search, remove the global shortcut, read the exact JSON URL from Tera, recover from index load failures, escape snippet markup, and apply ranking boosts to the index’s configured fields. |
+| Search control and index loading | `templates/partials/nav.html`, `templates/partials/header.html` | `templates/nav.html`, `templates/search_head.html`, `templates/base.html` | [MIT](../../static/licenses/tabi.txt) | Use Draczola Bear’s header, Zola’s language-specific index flag, and the site-wide index format used to write all index files. Load readable local scripts. |
 | Search modal | `templates/partials/search_modal.html`, `i18n/en.toml`, `i18n/de.toml` | `templates/search_modal.html` | [MIT](../../static/licenses/tabi.txt), icons below | Wrap the original layout in a native dialog and reuse the English and German labels without Tabi’s translation tooling. |
 | Search styles | `sass/parts/_search.scss` | `static/css/search.css` | [MIT](../../static/licenses/tabi.txt) | Replace Sass variables with CSS, use Draczola Bear’s palette, and adapt the backdrop and controls to the native dialog. |
 

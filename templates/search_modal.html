@@ -12,7 +12,7 @@
     {%- set many_results = "$NUMBER Ergebnisse" -%}
 {%- endif %}
 <dialog id="searchModal" aria-labelledby="modalTitle"
-    {%- if config.search.index_format == "elasticlunr_json" %}
+    {%- if search_index_format == "elasticlunr_json" %}
     data-index-url="{{ get_url(path='search_index.' ~ lang ~ '.json') }}"
     {%- endif %}>
     <h1 id="modalTitle" class="visually-hidden">{{ search_label }}</h1>

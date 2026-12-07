@@ -1,6 +1,6 @@
 {# Adapted from Tabi templates/partials/header.html; SPDX-License-Identifier: MIT #}
 <link rel="stylesheet" href="{{ get_url(path='css/search.css') }}">
-{%- if config.search.index_format == "elasticlunr_javascript" %}
+{%- if search_index_format == "elasticlunr_javascript" %}
 <script defer src="{{ get_url(path='search_index.' ~ lang ~ '.js') }}"></script>
 {%- endif %}
 <script defer src="{{ get_url(path='js/searchElasticlunr.js') }}"></script>

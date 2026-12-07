@@ -3,7 +3,14 @@
   {%- set default_theme = "light" -%}
 {%- endif -%}
 {%- set elasticlunr_formats = ["elasticlunr_javascript", "elasticlunr_json"] -%}
-{%- set search_enabled = config.build_search_index and config.search.index_format in elasticlunr_formats -%}
+{%- set search_index_format = config.search.index_format -%}
+{#- Zola writes every language's index using the site-wide format, even though
+    config.search reflects the current language's settings in templates. -#}
+{%- if lang != config.default_language -%}
+  {%- set default_language = config.languages[config.default_language] -%}
+  {%- set search_index_format = default_language.search.index_format -%}
+{%- endif -%}
+{%- set search_enabled = config.build_search_index and search_index_format in elasticlunr_formats -%}
 {%- if search_enabled -%}
   {%- set search_language = lang | split(pat="-") | first | lower -%}
   {%- set search_label = "Search" -%}
